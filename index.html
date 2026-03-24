@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIRCOLO | La Visión de los $5M</title>
+    
+    <!-- Fuentes de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* --- 1. CORE SETUP --- */
+        * { box-sizing: border-box; }
+        
+        body {
+            background-color: #e2e8f0;
+            display: grid;
+            gap: 40px;
+            grid-template-columns: 1fr;
+            margin: 0;
+            min-height: 100vh;
+            padding: 40px 0;
+            place-items: center;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .slide-container {
+            align-items: center;
+            background-color: #F9F8F6; /* CIRCOLO Bone */
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 720px;
+            justify-content: center;
+            overflow: hidden;
+            padding: 60px;
+            position: relative;
+            width: 1280px;
+        }
+
+        .slide-container::after {
+            content: '';
+            position: absolute;
+            top: 4px; left: 4px; right: 4px; bottom: 4px;
+            border: 1px solid rgba(0,0,0,0.03);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .slide-container > * { position: relative; z-index: 1; }
+
+        /* --- 2. TYPOGRAPHY (CIRCOLO BRANDING) --- */
+        .slide-container h1, .slide-container h2, .slide-container h3, .slide-container blockquote {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            color: #222222;
+            margin: 0;
+        }
+
+        .slide-container p, .slide-container li, .slide-container .subtitle, .slide-container .number-label, cite {
+            font-family: 'Ubuntu', sans-serif;
+            font-weight: 300;
+            color: #666666;
+            margin: 0;
+        }
+
+        .slide-container p { margin-bottom: 15px; }
+
+        /* Font Sizes */
+        .slide-container h1 { font-size: 85px; line-height: 1.1; letter-spacing: -0.02em; }
+        .slide-container .slide-title { font-size: 55px; margin-bottom: 40px; text-align: left; width: 100%; letter-spacing: -0.01em; }
+        .slide-container h3 { font-size: 32px; margin-bottom: 15px; font-weight: 500; }
+        .slide-container p, .slide-container li { font-size: 19px; line-height: 1.6; }
+        
+        .slide-container .subtitle {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: #d4af37; /* CIRCOLO Gold */
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .content-area {
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* --- 3. LAYOUTS --- */
+        /* Title Slide */
+        .title-layout { text-align: center; display: flex; flex-direction: column; align-items: center; }
+        .title-layout img.logo { height: 90px; margin-bottom: 30px; opacity: 0.9; }
+        .title-layout .subtitle { margin-top: 30px; margin-bottom: 0; }
+
+        /* Section Title */
+        .section-title-layout { align-items: center; display: flex; flex-direction: column; height: 100%; justify-content: center; text-align: center; width: 100%; }
+        .section-title-layout h2 { font-size: 70px; margin-bottom: 20px; }
+        .section-title-layout p { font-size: 24px; max-width: 700px; margin: 0 auto; }
+        .section-title-layout hr { background-color: #d4af37; border: none; height: 2px; margin: 30px auto; width: 60px; }
+
+        /* Two Column Standard / Tiled */
+        .two-column { align-items: flex-start; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; width: 100%; }
+        .two-column.tiled { align-items: stretch; }
+        .two-column.tiled > div {
+            background-color: #FFFFFF;
+            border-radius: 4px;
+            border: 1px solid rgba(0,0,0,0.05);
+            padding: 50px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+        .two-column.tiled h3 { color: #222222; }
+        
+        .two-column ul { list-style: none; margin: 0; padding: 0; }
+        .two-column li { margin-bottom: 20px; position: relative; padding-left: 20px; }
+        .two-column li::before { content: '—'; position: absolute; left: 0; color: #d4af37; font-weight: bold; }
+        .two-column li strong { color: #222; font-weight: 500; }
+
+        .image-wrapper { border-radius: 4px; height: 420px; width: 100%; overflow: hidden; }
+        .image-wrapper img { height: 100%; width: 100%; object-fit: cover; filter: grayscale(10%); }
+
+        /* Bleed Image Right */
+        .slide-container.bleed-image-layout {
+            align-items: start; display: grid; gap: 50px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0;
+        }
+        .slide-container.bleed-image-layout > .content-container { padding: 60px 0 60px 60px; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+        .slide-container.bleed-image-layout > .image-container { height: 100%; overflow: hidden; width: 100%; }
+        .slide-container.bleed-image-layout img.bleed-image-side {
+            display: block; height: 720px; object-fit: cover; object-position: center; width: 100%; filter: grayscale(0%);
+        }
+        .bleed-text-side ul { list-style: none; padding: 0; }
+        .bleed-text-side li { padding-left: 20px; position: relative; margin-bottom: 15px; }
+        .bleed-text-side li::before { content: '•'; position: absolute; left: 0; color: #d4af37; }
+        .bleed-text-side li strong { color: #222; font-weight: 500; }
+
+        /* Tiled with Icons */
+        .tiled-content { align-items: stretch; display: flex; gap: 40px; justify-content: center; width: 100%; }
+        .tile {
+            align-items: center; background-color: #FFFFFF; border-radius: 4px; border: 1px solid rgba(0,0,0,0.05);
+            display: flex; flex-direction: column; flex: 1; justify-content: flex-start; padding: 40px 30px; text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+        .tile .icon { color: #d4af37; font-size: 36px; margin-bottom: 25px; }
+
+        /* Highlighted Numbers */
+        .highlight-numbers-layout > div:first-child { flex: 0 0 40%; text-align: center; }
+        .highlight-numbers-layout .number {
+            color: #222222; font-size: 130px; font-weight: 400; font-family: 'Cormorant Garamond', serif; line-height: 1;
+        }
+        .highlight-numbers-layout .number-label { font-size: 20px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: #d4af37; margin-top: 10px; }
+
+        /* Timeline */
+        .timeline-layout { align-items: stretch; display: flex; height: stretch; justify-content: space-between; position: relative; width: 100%; margin-top: 40px; }
+        .timeline-layout .timeline-line { background-color: #e2e8f0; height: 1px; left: 0; position: absolute; top: 50%; transform: translateY(0); width: 100%; z-index: 0; }
+        .timeline-item { position: relative; text-align: center; width: 23%; }
+        .timeline-item::after {
+            background-color: #F9F8F6; border-radius: 50%; border: 2px solid #d4af37; content: ''; height: 16px; left: 50%;
+            position: absolute; top: 50%; transform: translate(-50%, -50%); width: 16px; z-index: 1;
+        }
+        .timeline-item .content-wrapper { left: 0; position: absolute; width: 100%; }
+        .timeline-item:nth-child(odd) .content-wrapper { bottom: 50%; margin-bottom: 30px; }
+        .timeline-item:nth-child(even) .content-wrapper { margin-top: 30px; top: 50%; }
+        .timeline-item h3 { color: #222222; font-size: 24px; margin-bottom: 10px; }
+        .timeline-item p { font-size: 16px; }
+
+        /* Quote */
+        .quote-layout { margin: 0 auto; text-align: center; width: 85%; }
+        .quote-layout blockquote { font-size: 55px; line-height: 1.3; margin: 0 0 40px 0; position: relative; }
+        .quote-layout cite { font-size: 18px; text-transform: uppercase; letter-spacing: 0.2em; color: #d4af37; font-style: normal; }
+
+        /* Q&A */
+        .qa-layout { margin: 0 auto; text-align: center; width: 100%; align-self: center; }
+        .qa-layout h2 { font-size: 80px; margin-bottom: 20px; }
+        .qa-layout p { font-size: 24px; }
+        .qa-layout .contact-info { color: #222; font-size: 16px; margin-top: 50px; text-transform: uppercase; letter-spacing: 0.2em; }
+        
+        /* Persistent Logo */
+        .persistent-logo { position: absolute; top: 40px; right: 40px; height: 25px; opacity: 0.5; z-index: 10; }
+
+        /* Estilos de Impresión para PDF */
+        @media print {
+            body { background-color: #fff; gap: 0; padding: 0; display: block; }
+            .slide-container { 
+                box-shadow: none; 
+                margin: 0; 
+                page-break-after: always; 
+                border-radius: 0; 
+                width: 100%; 
+                height: 100vh;
+                padding: 40px;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .slide-container::after { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide 1: Title_Slide -->
+    <div class="slide-container" id="slide1">
+        <div class="title-layout">
+            <img class="logo" src="https://uploads.onecompiler.io/44apkjp8s/44apkn28k/Circolo%20Logo%20without%20life-09.png" alt="CIRCOLO Logo">
+            <h1>La Visión de los $5M</h1>
+            <p class="subtitle">Legacy Experience As A Service (LEAAS) | Plan 2026</p>
+        </div>
+    </div>
+
+    <!-- Slide 2: Section_Title -->
+    <div class="slide-container" id="slide2">
+        <img class="persistent-logo" src="https://uploads.onecompiler.io/44apkjp8s/44apkn28k/Circolo%20Logo%20without%20life-09.png" alt="Circolo">
+        <div class="section-title-layout">
+            <span class="subtitle">El Problema Humano</span>
+            <h2>La Conexión es Infraestructura</h2>
+            <hr>
+            <p>La mayoría de las industrias tratan la vida como fragmentos; nosotros construimos el sistema que hace que las piezas se compongan. Hemos evolucionado de la logística de eventos a ser la <strong>Capa Cultural (The Culture Layer)</strong> para Experiencias de Legado Vivo.</p>
+        </div>
+    </div>
+
+    <!-- Slide 3: Image_Right_Text_Left -->
+    <div class="slide-container" id="slide3">
+        <img class="persistent-logo" src="https://uploads.onecompiler.io/44apkjp8s/44apkn28k/Circolo%20Logo%20without%20life-09.png" alt="Circolo">
+        <h2 class="slide-title">Diseñando el Círculo</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <p>Nuestra estrategia para facturar $5M aplica nuestro <em>Shape System</em> (Personas, Momentos, Lugares, Ediciones) a tres verticales de negocio altamente escalables:</p>
+                    <ul>
+                        <li><strong>Ecosystem Partners (Conectar):</strong> Curaduría de patrocinio y audiencia para franquicias globales en LATAM.</li>
+                        <li><strong>Owned IP (Crear y Anclar):</strong> Desarrollar nuestro propio epicentro tecnológico aprovechando un venue aliado.</li>
+                        <li><strong>Marcas Tier-1 (Celebrar y Elaborar):</strong> Arquitecturas de adopción y legado para el 1% top de titanes Fintech y Web3.</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="image-wrapper">
+                        <img src="https://cdn.prod.website-files.com/67ea12a6cb5c87586b4cbec0/698f5c42796fb911ebe46cb7_Create2.jpg" alt="Circolo 3 Pillars">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Two_Column_Tiled_Text -->
+    <div class="slide-container" id="slide4">
+        <img class="persistent-logo" src="https://uploads.onecompiler.io/44apkjp8s/44apkn28k/Circolo%20Logo%20without%20life-09.png" alt="Circolo">
+        <h2 class="slide-title">Pilar 1: Ecosystem Partners</h2>
+        <div class="content-area">
+            <div class="two-column tiled">
+                <div>
+                    <h3>Conectando Personas (El Triángulo)</h3>
+                    <p>Confianza, pertenencia y señal. No llenamos salas; curamos el patrocinio que impulsa la colaboración. Las franquicias globales requieren un aliado con estándares globales para operar sin fricción en Latinoamérica.</p>
+                    <p><strong>Nuestra Propuesta:</strong> "Ustedes traen la marca; Circolo diseña la experiencia, ancla la identidad cultural y eleva drásticamente el ticket promedio."</p>
+                </div>
+                <div>
+                    <h3>Targets y Monetización</h3>
+                    <ul>
+                        <li><strong>Targets:</strong> Tech Week, Talent Land, La Bitconf, Blockchain Summit Latam, Cosmoverse.</li>
+                        <li><strong>Fee de Producción White-label:</strong> Ingreso fijo por la ejecución de la infraestructura.</li>
+                        <li><strong>Revenue Share:</strong> Porcentaje de ventas locales de tickets y patrocinios.</li>
+                        <li><strong>Side-Events VIP:</strong> Encuentros privados curados para las 'whales' del ecosistema.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Bleed_Image_Right -->
+    <div class="slide-container bleed-image-layout" id="slide5">
+        <div class="content-container">
+            <span class="subtitle" style="margin-bottom: 10px;">Pilar 2</span>
+            <h2 class="slide-title" style="margin-bottom: 20px;">Owned IP</h2>
+            <div class="content-area" style="align-items: flex-start; text-align: left;">
+                <div class="bleed-text-side">
+                    <h3>Creando Lugares (El Cuadrado)</h3>
+                    <p>Donde el gusto se vuelve permanente. Depender 100% de clientes tiene un techo. Para escalar, Circolo debe ser dueño del activo. Aprovechando un venue aliado, anclaremos nuestra identidad creando el hito cultural más inmersivo de la región.</p>
+                    <ul>
+                        <li><strong>El Concepto:</strong> Un ecosistema boutique escalable que fusiona Web3, Fintech y Lujo Cultural.</li>
+                        <li><strong>La Ventaja:</strong> Venue asegurado (bajo CAPEX) y capital relacional para patrocinios directos.</li>
+                        <li><strong>Monetización:</strong> Ticketing por niveles, Title Sponsors (+$100k) y "Tecnología de Memoria" (coleccionables y hospitalidad estilo IXI:XI).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="image-container">
+            <img class="bleed-image-side" src="https://cdn.prod.website-files.com/67ea12a6cb5c87586b4cbec0/698f5be1d251b85331cedaae_craft1.jpg" alt="Owned IP Event">
+        </div>
+    </div>
+
+    <!-- Slide 6: Tiled_Text_With_Icons -->
+    <div class="slide-container" id="slide6">
+        <img class="persistent-logo" src="https://uploads.onecompiler.io/44apkjp8s/44apkn28k/Circolo%20Logo%20without%20life-09.png" alt="Circolo">
+        <h2 class="slide-title">Pilar 3: Estrategias Marcas Tier-1</h2>
+        <div class="content-area">
+            <div class="tiled-content">
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-globe"></i></div>
+                    <h3>El Target</h3>
+                    <p>Revolut, Nequi, Lulo Bank, Binance, Bybit. El 1% top de los titanes globales que entienden que entrar a LATAM requiere legitimidad, no solo publicidad.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Celebrando Momentos</h3>
+                    <p>La Chispa. Las experiencias no son 'eventos', son momentos de legado diseñados. Aceleramos la adopción de usuarios convirtiendo la conexión en infraestructura.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-file-contract"></i></div>
+                    <h3>La Monetización</h3>
+                    <p>Contratos de legado (retainers anuales) y macro-proyectos de $500k a $1M por orquestar la presencia cultural de la marca a lo largo de todo el año.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Highlighted_Numbers -->
+    <div class="slide-container" id="slide7">
+        <img class="persistent-logo" src="https://uploads.onecompiler.io/44apkjp8s/44apkn28k/Circolo%20Logo%20without%20life-09.png" alt="Circolo">
+        <h2 class="slide-title">Las Matemáticas del Legado</h2>
+        <div class="content-area">
+            <div class="two-column highlight-numbers-layout">
+                <div>
+                    <div class="number">$5M</div>
+                    <div class="number-label">Proyección Total 2026</div>
+                </div>
+                <div style="display: flex; flex-direction: column; justify-content: center;">
+                    <h3>Un Sistema Compuesto</h3>
+                    <p>No perseguimos transacciones aisladas; construimos un sistema donde las piezas se acumulan en valor financiero y cultural para nuestro equipo comercial.</p>
+                    <ul>
+                        <li><strong>$1.5M - Ecosystem Partners:</strong> 3 mega-conferencias regionales a $500k de facturación promedio.</li>
+                        <li><strong>$1.0M - Owned IP:</strong> Venta de tickets + 5 Sponsors Principales (a $100k c/u) + activaciones inmersivas.</li>
+                        <li><strong>$2.5M - Marcas Tier-1:</strong> 5 contratos anuales "Macro" con bancos/exchanges a $500k promedio.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Timeline -->
+    <div class="slide-container" id="slide8">
+        <img class="persistent-logo" src="https://uploads.onecompiler.io/44apkjp8s/44apkn28k/Circolo%20Logo%20without%20life-09.png" alt="Circolo">
+        <h2 class="slide-title">Arquitectura del Tiempo 2026</h2>
+        <div class="content-area">
+            <div class="timeline-layout">
+                <div class="timeline-line"></div>
+                <div class="timeline-item">
+                    <div class="content-wrapper">
+                        <h3>Q1</h3>
+                        <p><strong>Fundación:</strong> Asegurar contrato del venue para el evento propio. Pitch de infraestructura a La Bitconf/Talent Land. Firmar renovaciones de retainers.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="content-wrapper">
+                        <h3>Q2</h3>
+                        <p><strong>La Chispa:</strong> Lanzamiento oficial del evento de Circolo (Early Birds y Sponsors). Ejecutar entradas de mercado estratégicas (ej. Revolut).</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="content-wrapper">
+                        <h3>Q3</h3>
+                        <p><strong>Ejecución Masiva:</strong> Temporada alta de ecosistemas asociados. Enfoque en una entrega operativa impecable y consolidación de capital relacional en LATAM.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="content-wrapper">
+                        <h3>Q4</h3>
+                        <p><strong>El Legado en Acción:</strong> Ejecución de nuestro evento propio en Colombia (Owned IP). Reportes de impacto y cierre de renovaciones para 2027.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Quote -->
+    <div class="slide-container" id="slide9">
+        <div class="content-area">
+            <div class="quote-layout">
+                <blockquote>¿Qué es la vida? Una secuencia de momentos, moldeados por personas, anclados en lugares y recordados a través de objetos.</blockquote>
+                <cite>CIRCOLO MANIFESTO</cite>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Q&A -->
+    <div class="slide-container" id="slide10">
+        <div class="qa-layout">
+            <h2>Diseña el Círculo</h2>
+            <p>La conexión ya no es opcional. Es infraestructura.</p>
+            <div class="contact-info">
+                Curaduría B2B • Operaciones de Legado • Señal y Prensa
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
